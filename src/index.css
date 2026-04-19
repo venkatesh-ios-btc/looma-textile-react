@@ -1,0 +1,200 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Great+Vibes&family=Syne:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Great Vibes", cursive;
+
+  /* Advanced garment / industrial luxe (SAPL + Texport blend) */
+  --color-void: #07080a;
+  --color-surface: #0f1114;
+  --color-surface-2: #161a20;
+  --color-looma-ink: #0f1419;
+  --color-looma-muted: #64748b;
+  --color-looma-gold: #d4af37;
+  --color-looma-gold-dim: #9a7b2c;
+  --color-looma-gold-hover: #e4c45c;
+  --color-looma-cream: #f4f1eb;
+  --color-looma-band: #f8f9fb;
+  --color-looma-footer: #050608;
+  --color-looma-line: #3b82f6;
+  --color-grow: #059669;
+  --color-grow-soft: #ecfdf5;
+  /* Modern page atmosphere (warm neutrals + subtle accents) */
+  --color-page: #faf9f7;
+  --color-mist: #f0f4ff;
+  --color-blush: #fdf6f3;
+  --color-amber-glow: #fff7e8;
+  --color-brand-sky: #38bdf8;
+  --color-brand-violet: #a78bfa;
+  --color-brand-coral: #fb7185;
+  /* compat */
+  --color-looma-accent: #d4af37;
+  --color-looma-accent-hover: #c49a2c;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-page text-looma-ink antialiased;
+    background-image:
+      radial-gradient(ellipse 95% 60% at 88% -5%, rgba(212, 175, 55, 0.14), transparent 52%),
+      radial-gradient(ellipse 75% 50% at 3% 100%, rgba(99, 102, 241, 0.1), transparent 52%),
+      radial-gradient(ellipse 60% 45% at 45% 105%, rgba(5, 150, 105, 0.08), transparent 48%),
+      radial-gradient(ellipse 50% 40% at 70% 50%, rgba(251, 113, 133, 0.04), transparent 45%);
+    background-attachment: fixed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    background-attachment: scroll;
+  }
+}
+
+/* Light mesh for marketing sections on cream/white */
+.mesh-soft {
+  background-color: var(--color-looma-cream);
+  background-image:
+    radial-gradient(ellipse 75% 50% at 12% -5%, rgba(212, 175, 55, 0.16), transparent 58%),
+    radial-gradient(ellipse 60% 45% at 98% 25%, rgba(99, 102, 241, 0.11), transparent 52%),
+    radial-gradient(ellipse 55% 55% at 35% 100%, rgba(5, 150, 105, 0.1), transparent 50%),
+    radial-gradient(ellipse 45% 40% at 80% 80%, rgba(251, 113, 133, 0.06), transparent 48%);
+}
+
+/* Portfolio / highlights — warmer canvas */
+.mesh-canvas {
+  background: linear-gradient(165deg, rgba(240, 244, 255, 0.65) 0%, rgba(253, 246, 243, 0.9) 40%, rgba(255, 247, 232, 0.75) 100%);
+  background-color: var(--color-looma-band);
+}
+
+@utility container-kit {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@utility container-wide {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@utility kit-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-looma-gold);
+}
+
+.font-looma-script {
+  font-family: var(--font-script);
+}
+
+/* Mesh background utility — dark sections */
+.mesh-void {
+  background-color: var(--color-void);
+  background-image:
+    radial-gradient(ellipse 85% 55% at 18% -8%, rgba(212, 175, 55, 0.22), transparent 58%),
+    radial-gradient(ellipse 65% 45% at 92% 18%, rgba(99, 102, 241, 0.15), transparent 55%),
+    radial-gradient(ellipse 55% 65% at 48% 100%, rgba(5, 150, 105, 0.12), transparent 50%),
+    radial-gradient(ellipse 40% 35% at 75% 60%, rgba(251, 113, 133, 0.08), transparent 45%);
+}
+
+@keyframes kit-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.kit-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 4rem;
+  animation: kit-marquee 36s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-marquee-track {
+    animation: none;
+  }
+}
+
+@utility glass-panel {
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 32px 100px -30px rgba(0, 0, 0, 0.55);
+}
+
+@keyframes shimmer-border {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.btn-shimmer {
+  background: linear-gradient(120deg, #d4af37 0%, #f0e6c8 45%, #d4af37 90%);
+  background-size: 200% 100%;
+  animation: shimmer-border 4s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-shimmer {
+    animation: none;
+    background: #d4af37;
+  }
+}
+
+/* Embla */
+.embla {
+  overflow: hidden;
+}
+.embla__container {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+}
+.embla__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  padding-left: 1rem;
+}
+@media (min-width: 768px) {
+  .embla__slide {
+    flex: 0 0 50%;
+    padding-left: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .embla__slide {
+    flex: 0 0 33.333%;
+  }
+}
+
+/* Horizontal tab rails (Clients page) */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1200" viewBox="0 0 1920 1200" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" style="stop-color:#0a0a0c"/>
+      <stop offset="100%" style="stop-color:#1c1814"/>
+    </linearGradient>
+    <radialGradient id="w" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" style="stop-color:#c5a059;stop-opacity:0.18"/>
+      <stop offset="100%" style="stop-color:#0a0a0c;stop-opacity:0"/>
+    </radialGradient>
+    <pattern id="threads" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 20h40M20 0v40" stroke="#c5a059" stroke-opacity="0.04" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#g)"/>
+  <rect width="100%" height="100%" fill="url(#w)"/>
+  <rect width="100%" height="100%" fill="url(#threads)"/>
+</svg>
