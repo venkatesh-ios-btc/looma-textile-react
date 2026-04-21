@@ -14,9 +14,10 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  /** Only routes that start with a full-bleed dark hero */
+  /** Routes with a full-bleed dark hero at the top (home uses a light fabric hero — ink nav at scroll 0). */
   const transparentTopRoutes = ["/", "/services", "/contact", "/clients"];
-  const onDarkHero = transparentTopRoutes.includes(pathname) && !scrolled;
+  const onDarkHero =
+    transparentTopRoutes.includes(pathname) && !scrolled && pathname !== "/";
 
   const linkBase = "text-[0.8rem] font-medium tracking-wide transition-colors";
   const navLink = onDarkHero

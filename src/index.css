@@ -134,6 +134,33 @@
   }
 }
 
+/** Image strip — same seamless loop as cert marquee, slower for readability */
+@keyframes kit-marquee-images {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.kit-marquee-track-images {
+  display: flex;
+  width: max-content;
+  gap: 1rem;
+  animation: kit-marquee-images 50s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-marquee-track-images {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+    row-gap: 1rem;
+  }
+}
+
 @utility glass-panel {
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);

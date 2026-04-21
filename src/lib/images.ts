@@ -28,6 +28,15 @@ const fabricWeave = {
   fallbacks: [us("photo-1558171813-3c8f604c871c", 1920), px(3738088, 1920)],
 } as const satisfies RemoteImage;
 
+/**
+ * Home hero — white fabric (`public/images/hero-fabric-white.jpg`, Pexels 4940750).
+ * Bundled locally so the hero stays neutral white (no warm stock-photo cast in the browser).
+ */
+const fabricHeroLight = {
+  src: publicUrl("images/hero-fabric-white.png"),
+  fallbacks: [px(4489749, 1920), px(7213549, 1920), px(2968810, 1920)],
+} as const satisfies RemoteImage;
+
 const fabricRollsAtelier = {
   src: px(6476589, 1920),
   fallbacks: [us("photo-1582719478250-c89cae4dc85b", 1920), px(3738088, 1920)],
@@ -59,6 +68,8 @@ const yarnSpools = {
  */
 export const IMG = {
   heroMain: fabricWeave,
+  /** Landing hero only — pair with light overlays + ink typography in `Home.tsx`. */
+  heroHome: fabricHeroLight,
   heroSplit: fabricRollsAtelier,
   cardProcess: sewingLine,
   ctaSpools: yarnSpools,
@@ -83,6 +94,32 @@ export const VIDEO = {
   hero: "https://assets.mixkit.co/videos/preview/mixkit-sewing-machine-working-close-up-4270-large.mp4",
   heroFallback: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
   heroWebm: "",
+} as const;
+
+/**
+ * YouTube IDs for `youtube-nocookie.com/embed/...` (swap if a video is taken down or blocks embedding).
+ * Current: garment factory / pleated clothing production line (factory floor B-roll).
+ */
+export const YOUTUBE_EMBED_IDS = {
+  garmentFactory: "GXm-gG62-Yw",
+  /** Thread / fiber mill B-roll (swap ID if embedding breaks). */
+  threadMill: "ynVnnDfW2-k",
+} as const;
+
+/** One embed per “How we deliver” card (row-major). Repeats are OK if you only have one approved clip. */
+export const HOW_WE_DELIVER_YOUTUBE_IDS = [
+  YOUTUBE_EMBED_IDS.garmentFactory,
+  YOUTUBE_EMBED_IDS.threadMill,
+  YOUTUBE_EMBED_IDS.garmentFactory,
+  YOUTUBE_EMBED_IDS.threadMill,
+  YOUTUBE_EMBED_IDS.garmentFactory,
+  YOUTUBE_EMBED_IDS.threadMill,
+] as const;
+
+/** Hero glass card — place `public/videos/hero-showreel.mov` (or `.mp4`) for your own reel; otherwise falls back to `HERO_VIDEO_CHAIN`. */
+export const HERO_LOCAL_SHOWREEL = {
+  mov: publicUrl("videos/hero-showreel.mov"),
+  mp4: publicUrl("videos/hero-showreel.mp4"),
 } as const;
 
 /** Ordered for `<video>` + `onError` retry — **reliable source first**. */

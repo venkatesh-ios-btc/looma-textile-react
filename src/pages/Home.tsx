@@ -4,11 +4,12 @@ import { ArrowRight, Play, Sparkles } from "lucide-react";
 import { IMG } from "@/lib/images";
 import { Reveal } from "@/components/motion/Reveal";
 import { AnimatedStat } from "@/components/motion/AnimatedStat";
+import { HeroGlassVideoCard } from "@/components/media/HeroGlassVideoCard";
 import { HeroVideoLayer } from "@/components/media/HeroVideoLayer";
 import { SmartImage } from "@/components/media/SmartImage";
-import { AnimatedOrbs } from "@/components/effects/AnimatedOrbs";
 import { FilmGrain } from "@/components/effects/FilmGrain";
 import { BentoPillars } from "@/components/sections/BentoPillars";
+import { ImageMarqueeStrip } from "@/components/sections/ImageMarqueeStrip";
 import { MegaStats } from "@/components/sections/MegaStats";
 import { GrowBand } from "@/components/sections/GrowBand";
 import { FootprintStrip } from "@/components/sections/FootprintStrip";
@@ -25,6 +26,15 @@ const portfolio = [
 
 const marquee = ["GOTS", "OEKO-TEX", "SEDEX", "WRAP", "GRS", "BCI", "ISO 9001", "Cradle to Cradle"];
 
+const processMarqueeSlides = [
+  { image: IMG.cardProcess, label: "Design and sampling" },
+  { image: IMG.servicesHero, label: "Manufacturing floor" },
+  { image: IMG.portfolio[1], label: "Atelier fabrics" },
+  { image: IMG.portfolio[2], label: "Garment programs" },
+  { image: IMG.heroSplit, label: "Facility and craft" },
+  { image: IMG.ctaSpools, label: "Materials and yarn" },
+] as const;
+
 const heroStats = [
   { value: 12, suffix: "M+", label: "Garments / yr" },
   { value: 180, suffix: "+", label: "Partners" },
@@ -40,19 +50,18 @@ export function Home() {
       {/* Hero — SAPL / Texport–inspired: bold promise + proof strip */}
       <section className="relative flex min-h-screen flex-col overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <HeroVideoLayer posterSrc={IMG.heroMain.src} videoOpacity={0.35} />
+          <HeroVideoLayer posterSrc={IMG.heroHome.src} videoOpacity={0} />
           <motion.div
             className="absolute inset-0 will-change-transform"
             animate={reduce ? { scale: 1 } : { scale: [1, 1.04, 1] }}
             transition={{ duration: 24, repeat: Infinity, ease: "easeInOut" }}
             style={{ zIndex: 0 }}
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-black/55 via-transparent to-black/50" />
+            <div className="absolute inset-0 bg-gradient-to-br from-white/50 via-white/10 to-white/45" />
           </motion.div>
         </div>
-        <AnimatedOrbs />
         <FilmGrain />
-        <div className="absolute inset-0 z-[2] bg-gradient-to-b from-black/40 via-black/25 to-black/55" />
+        <div className="absolute inset-0 z-[2] bg-gradient-to-b from-white/35 via-transparent to-white/40" />
 
         <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center px-4 pb-6 pt-28 text-center">
           <motion.div
@@ -69,7 +78,7 @@ export function Home() {
             >
               Looma Textile Atelier
             </motion.p>
-            <h1 className="font-display text-[clamp(2.5rem,10vw,7rem)] font-semibold leading-[1.02] tracking-tight text-white drop-shadow-[0_4px_40px_rgba(0,0,0,0.6)] md:text-[clamp(3.5rem,14vw,10rem)] md:leading-[0.95]">
+            <h1 className="font-display text-[clamp(2.5rem,10vw,7rem)] font-semibold leading-[1.02] tracking-tight text-looma-ink drop-shadow-[0_2px_32px_rgba(255,255,255,0.85)] md:text-[clamp(3.5rem,14vw,10rem)] md:leading-[0.95]">
               <motion.span
                 className="mx-auto block max-w-5xl"
                 initial={reduce ? false : { opacity: 0, scale: 0.92 }}
@@ -80,7 +89,7 @@ export function Home() {
               </motion.span>
             </h1>
             <motion.p
-              className="mx-auto mt-8 max-w-lg text-sm leading-relaxed text-white/75 md:text-base"
+              className="mx-auto mt-8 max-w-lg text-sm leading-relaxed text-looma-ink/75 md:text-base"
               initial={reduce ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.55, duration: 0.6 }}
@@ -104,8 +113,8 @@ export function Home() {
               </motion.div>
               <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
                 <a
-                  href="#showreel"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-8 py-4 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm transition hover:bg-white/20"
+                  href="#hero-video"
+                  className="inline-flex items-center gap-2 rounded-full border border-looma-ink/20 bg-looma-ink/[0.06] px-8 py-4 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-looma-ink backdrop-blur-sm transition hover:bg-looma-ink/10"
                 >
                   <Play className="h-4 w-4" /> Watch story
                 </a>
@@ -113,7 +122,7 @@ export function Home() {
               <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 rounded-full border border-transparent px-6 py-4 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-white/90 underline-offset-4 transition hover:text-white hover:underline"
+                  className="inline-flex items-center gap-2 rounded-full border border-transparent px-6 py-4 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-looma-ink/85 underline-offset-4 transition hover:text-looma-ink hover:underline"
                 >
                   Book an appointment
                 </Link>
@@ -122,7 +131,7 @@ export function Home() {
           </motion.div>
 
           <motion.p
-            className="mt-10 flex w-full max-w-5xl items-center gap-2 self-start px-2 text-left text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-white/90 md:mt-12 md:px-0"
+            className="mt-10 flex w-full max-w-5xl items-center gap-2 self-start px-2 text-left text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-looma-ink/85 md:mt-12 md:px-0"
             initial={reduce ? false : { opacity: 0, x: -12 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.5, duration: 0.6 }}
@@ -132,8 +141,15 @@ export function Home() {
           </motion.p>
         </div>
 
+        {/* Glass showreel — bottom-right of hero, above stats strip */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 top-[5rem] z-20 flex items-end justify-end p-4 pb-44 sm:pb-40 md:p-8 md:pb-36">
+          <div className="pointer-events-auto w-full max-w-[min(320px,calc(100vw-2rem))]">
+            <HeroGlassVideoCard posterSrc={IMG.heroHome.src} />
+          </div>
+        </div>
+
         <motion.div
-          className="relative z-10 w-full shrink-0 border-t border-looma-gold/25 bg-gradient-to-t from-black/60 via-black/45 to-black/55 backdrop-blur-md"
+          className="relative z-10 w-full shrink-0 border-t border-looma-gold/25 bg-gradient-to-t from-white/80 via-white/60 to-white/70 backdrop-blur-md"
           initial={reduce ? false : { y: 40, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.9, duration: 0.6 }}
@@ -145,8 +161,8 @@ export function Home() {
                 value={s.value}
                 suffix={s.suffix}
                 label={s.label}
-                valueClassName="font-display text-3xl font-semibold text-white md:text-4xl"
-                labelClassName="mt-1 text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-white/50"
+                valueClassName="font-display text-3xl font-semibold text-looma-ink md:text-4xl"
+                labelClassName="mt-1 text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-looma-ink/50"
               />
             ))}
           </div>
@@ -179,6 +195,8 @@ export function Home() {
           })}
         </div>
       </div>
+
+      <ImageMarqueeStrip slides={processMarqueeSlides} />
 
       <BentoPillars />
       <ShowreelSection />
